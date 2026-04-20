@@ -1,0 +1,15 @@
+# Core bot
+ccxt>=4.2.0
+pandas>=2.0.0
+numpy>=1.24.0
+
+# Web server
+flask>=3.0.0
+flask-cors>=4.0.0
+gunicorn>=21.0.0
+
+# WhatsApp alerts (free Twilio sandbox)
+twilio>=8.0.0
+
+# Stock data downloader (optional)
+yfinance>=0.2.0

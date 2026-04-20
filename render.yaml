@@ -1,0 +1,35 @@
+# render.yaml
+# -----------
+# Render reads this file automatically when you connect the repo.
+#
+# IMPORTANT: If your service was already created via the dashboard,
+# the dashboard "Start Command" field overrides this file.
+# Go to: Dashboard → Your Service → Settings → Start Command
+# and set it to exactly:
+#
+#   gunicorn app:app --bind 0.0.0.0:$PORT --workers 2 --timeout 120
+#
+services:
+  - type: web
+    name: quant-bot
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --workers 2 --timeout 120
+    envVars:
+      - key: FLASK_ENV
+        value: production
+      - key: EXCHANGE
+        value: kraken
+      - key: SYMBOL
+        value: BTC/USD
+      - key: TIMEFRAME
+        value: 1h
+      - key: RISK_PCT
+        value: "1.0"
+      - key: TRAIL_PCT
+        value: "3.0"
+      - key: EMA_FAST
+        value: "20"
+      - key: EMA_SLOW
+        value: "50"
